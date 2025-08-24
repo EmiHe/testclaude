@@ -1,0 +1,65 @@
+# —— 进入“已发表”/发表页 —— 
+enter_published:
+  - text: "已发表"
+  - text_contains: "发表"
+  - resource_id: "com.tencent.mp:id/smallLabel"
+  - xpath: "//android.widget.TextView[contains(@text,'发表') or contains(@text,'已发表')]"
+
+# —— 列表第一篇文章（可用 Inspector 换成稳定 resource-id） —— 
+first_article_cell:
+  - xpath: "//androidx.recyclerview.widget.RecyclerView/*[1]"
+  - xpath: "(//android.view.ViewGroup)[1]"
+
+# —— 详情页右上角“三点更多” —— 
+post_more_btn:
+  - resource_id: "com.tencent.mp:id/iv_more"
+  - access_id: "更多操作"
+  - text: "更多"
+  - text_contains: "更多"
+  - xpath: "//androidx.appcompat.widget.Toolbar//*[last()][self::android.widget.ImageButton or self::android.widget.ImageView]"
+  - xpath: "//*[contains(@resource-id,'toolbar') or contains(@resource-id,'action_bar')]//*[last()][self::android.widget.ImageButton or self::android.widget.ImageView]"
+  - xpath: "(//android.widget.ImageView[@clickable='true' or @enabled='true'])[last()]"
+
+# —— 底部横向面板容器（用于向左滑） —— 
+bottom_sheet_horiz:
+  - xpath: "//*[self::androidx.recyclerview.widget.RecyclerView or self::android.widget.HorizontalScrollView or contains(@resource-id,'recycler') or contains(@resource-id,'pager') or contains(@resource-id,'horizontal')]"
+  - xpath: "//*[@text='取消']/preceding-sibling::*[1]"
+  - xpath: "(//android.widget.FrameLayout | //android.view.ViewGroup | //android.widget.HorizontalScrollView)[last()]"
+
+# —— 底部面板（纵向兜底） —— 
+bottom_sheet:
+  - xpath: "//*[contains(@resource-id,'design_bottom_sheet') or contains(@resource-id,'bottom_sheet') or contains(@resource-id,'action_sheet') or contains(@resource-id,'panel') or contains(@resource-id,'sheet')]"
+  - xpath: "//*[@text='取消']/.."
+
+# —— 面板里的“删除”（优先点击父容器以适配宫格） —— 
+menu_delete_item:
+  - text: "删除"
+  - text_contains: "删除"
+  - xpath: "//*[@text='删除']/.."
+  - xpath: "//*[.//*[@text='删除'] and (@clickable='true' or @enabled='true')][1]"
+
+# —— 确认弹窗按钮 —— 
+confirm_delete_btn:
+  - resource_id: "android:id/button1"
+  - text: "删除"
+  - text_contains: "删"
+  - text: "确定"
+  - text_contains: "确"
+
+# —— 返回 —— 
+back_btn:
+  - access_id: "返回"
+  - xpath: "//android.widget.ImageButton[@content-desc='返回']"
+
+# —— 底部横向面板容器（用于向左滑）——
+# 优先使用你提供的可点击根容器 id（命中率最高）
+bottom_sheet_horiz:
+  - resource_id: "com.tencent.mp:id/ll_root"   # ✅ 每个宫格根容器（我们会自动选“第二行/最下面一行”）
+  - xpath: "//*[self::androidx.recyclerview.widget.RecyclerView or self::android.widget.HorizontalScrollView or contains(@resource-id,'recycler') or contains(@resource-id,'pager') or contains(@resource-id,'horizontal')]"
+  - xpath: "//*[@text='取消']/preceding-sibling::*[1]"
+
+menu_delete_item:
+  - text: "删除"
+  - text_contains: "删除"
+  - xpath: "//*[@text='删除']/.."
+  - xpath: "//*[.//*[@text='删除'] and (@clickable='true' or @enabled='true')][1]"
